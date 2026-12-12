@@ -368,7 +368,7 @@ class LudoGameApp {
   async handleShareResult() {
     if (!this.lastPodium) return;
     const lines = [
-      'BALOCHI LUDO RESULTS (Dev: Abid Sherani · Tipul)',
+      'BALOCHI LUDO RESULTS (Dev: Ghazi Zubair Khan · Developers Team)',
       ...this.lastPodium.map(
         (p) => `${p.rankIcon} ${p.rankLabel}: ${p.tokenLabel || p.name} — ${p.badge} ${p.title}`
       ),

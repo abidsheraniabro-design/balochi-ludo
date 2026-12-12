@@ -50,13 +50,13 @@ jobs:
 
       - name: Rename APK Artifact
         run: |
-          cp android/app/build/outputs/apk/debug/app-debug.apk Balochi-Ludo-Abid-Sherani.apk
+          cp android/app/build/outputs/apk/debug/app-debug.apk Balochi-Ludo.apk
 
       - name: Publish APK to GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.0
-          name: "Balochi Ludo v1.0.0 — Abid Sherani"
-          body: "Balochi Ludo — full-screen portrait Ludo with premium metallic pin tokens, one dice box per player at each home corner, no turn timer, modified 6 rule (1-5 on 3rd roll), hidden 25s 😎 timer, baby cry + applause cheering. Developed by Abid Sherani (Tipul)."
-          files: Balochi-Ludo-Abid-Sherani.apk
+          tag_name: v1.0.1
+          name: "Balochi Ludo v1.0.1 — Ghazi Zubair Khan Developers Team"
+          body: "Balochi Ludo — full-screen portrait Ludo with premium metallic pin tokens, one dice box per player at each home corner, no turn timer, modified 6 rule (1-5 on 3rd roll), hidden 25s 😎 timer, baby cry + applause cheering. Developed by Ghazi Zubair Khan Developers Team."
+          files: Balochi-Ludo.apk
           make_latest: true

@@ -11,7 +11,7 @@
 <p align="center">
   <a href="https://abidsheraniabro-design.github.io/balochi-ludo/"><strong>▶ Play Balochi Ludo</strong></a>
   ·
-  <a href="https://github.com/abidsheraniabro-design/balochi-ludo/releases/download/v1.0.0/Balochi-Ludo-Abid-Sherani.apk">Download APK</a>
+  <a href="https://github.com/abidsheraniabro-design/balochi-ludo/releases/download/v1.0.1/Balochi-Ludo.apk">Download APK</a>
 </p>
 
 ## Features
@@ -44,6 +44,6 @@ node --test tests/*.test.mjs
 
 ## Credits
 
-Created by **Abid Sherani (Tipul)**.
+Created by **Ghazi Zubair Khan Developers Team**.
 
 Balochi Ludo is a themed edition of the original Ludo game engine.

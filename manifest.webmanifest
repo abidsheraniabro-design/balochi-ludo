@@ -1,7 +1,7 @@
 {
-  "name": "Balochi Ludo — Abid Sherani",
+  "name": "Balochi Ludo — Ghazi Zubair Khan Developers Team",
   "short_name": "Balochi Ludo",
-  "description": "Balochi Ludo — a Ludo King-style board game by Abid Sherani (Tipul) with AI bots, token name labels, emoji reactions, and podium rewards.",
+  "description": "Balochi Ludo — a Ludo King-style board game by Ghazi Zubair Khan Developers Team with AI bots, token name labels, emoji reactions, and podium rewards.",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#0e3f97",
