@@ -1,4 +1,4 @@
-const CACHE_NAME = 'balochi-ludo-v2';
+const CACHE_NAME = 'balochi-ludo-v3';
 const ASSETS = [
   './',
   './index.html',

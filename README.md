@@ -11,7 +11,7 @@
 <p align="center">
   <a href="https://abidsheraniabro-design.github.io/balochi-ludo/"><strong>▶ Play Balochi Ludo</strong></a>
   ·
-  <a href="https://github.com/abidsheraniabro-design/balochi-ludo/releases/download/v1.0.1/Balochi-Ludo.apk">Download APK</a>
+  <a href="https://github.com/abidsheraniabro-design/balochi-ludo/releases/download/v1.0.2/Balochi-Ludo.apk">Download APK</a>
 </p>
 
 ## Features
