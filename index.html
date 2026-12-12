@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#071d49" />
+  <meta name="author" content="Abid Sherani from Tipul" />
+  <title>Balochi Ludo — Abid Sherani</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="preload" as="audio" href="./assets/dice-roll.mp3" />
+  <link rel="preload" as="audio" href="./assets/six-roll.mp3" />
+  <link rel="icon" type="image/png" href="./icon-192.png" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Full-Screen Edge-to-Edge Mobile Portrait Game Layer -->
+    <div id="game-layer" class="game-layer hidden">
+      <div id="toast-banner" class="toast-banner"></div>
+
+      <!-- Main Portrait Play Arena -->
+      <main class="play-arena">
+        <div class="arena-center">
+          <!-- Top Corner Player Plates: Red (Top-Left) & Green (Top-Right) -->
+          <div class="corner-row corner-row-top">
+            <div class="corner-group corner-group-left">
+              <div id="player-box-red" class="player-box color-red">
+                <div class="pbox-reaction-slot"></div>
+                <div class="pbox-token"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c-3.9 0-7 3.1-7 7 0 5.2 7 12 7 12s7-6.8 7-12c0-3.9-3.1-7-7-7z"/><circle cx="12" cy="9.4" r="2.7" fill="#fff"/></svg></div>
+                <div class="pbox-name-box">
+                  <div class="pbox-name">Red</div>
+                  <div class="pbox-sub">YOU · 🏠0/4</div>
+                </div>
+              </div>
+              <button id="dice-red" class="home-dice home-dice-red" data-color="red" type="button" aria-label="Roll dice for Red">
+                <div class="dice-face-grid"></div>
+              </button>
+            </div>
+
+            <div class="corner-group corner-group-right">
+              <button id="dice-green" class="home-dice home-dice-green" data-color="green" type="button" aria-label="Roll dice for Green">
+                <div class="dice-face-grid"></div>
+              </button>
+              <div id="player-box-green" class="player-box color-green plate-right">
+                <div class="pbox-reaction-slot"></div>
+                <div class="pbox-token"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c-3.9 0-7 3.1-7 7 0 5.2 7 12 7 12s7-6.8 7-12c0-3.9-3.1-7-7-7z"/><circle cx="12" cy="9.4" r="2.7" fill="#fff"/></svg></div>
+                <div class="pbox-name-box">
+                  <div class="pbox-name">Green</div>
+                  <div class="pbox-sub">BOT · 🏠0/4</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Center 1:1 Square Board -->
+          <div class="board-stage">
+            <div class="board-frame">
+              <canvas id="board-2d-canvas"></canvas>
+            </div>
+          </div>
+
+          <!-- Bottom Corner Player Plates: Blue (Bottom-Left) & Yellow (Bottom-Right) -->
+          <div class="corner-row corner-row-bottom">
+            <div class="corner-group corner-group-left">
+              <div id="player-box-blue" class="player-box color-blue">
+                <div class="pbox-reaction-slot"></div>
+                <div class="pbox-token"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c-3.9 0-7 3.1-7 7 0 5.2 7 12 7 12s7-6.8 7-12c0-3.9-3.1-7-7-7z"/><circle cx="12" cy="9.4" r="2.7" fill="#fff"/></svg></div>
+                <div class="pbox-name-box">
+                  <div class="pbox-name">Blue</div>
+                  <div class="pbox-sub">YOU · 🏠0/4</div>
+                </div>
+              </div>
+              <button id="dice-blue" class="home-dice home-dice-blue" data-color="blue" type="button" aria-label="Roll dice for Blue">
+                <div class="dice-face-grid"></div>
+              </button>
+            </div>
+
+            <div class="corner-group corner-group-right">
+              <button id="dice-yellow" class="home-dice home-dice-yellow" data-color="yellow" type="button" aria-label="Roll dice for Yellow">
+                <div class="dice-face-grid"></div>
+              </button>
+              <div id="player-box-yellow" class="player-box color-yellow plate-right">
+                <div class="pbox-reaction-slot"></div>
+                <div class="pbox-token"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c-3.9 0-7 3.1-7 7 0 5.2 7 12 7 12s7-6.8 7-12c0-3.9-3.1-7-7-7z"/><circle cx="12" cy="9.4" r="2.7" fill="#fff"/></svg></div>
+                <div class="pbox-name-box">
+                  <div class="pbox-name">Yellow</div>
+                  <div class="pbox-sub">BOT · 🏠0/4</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Tools: Menu, Status, Balochi Logo -->
+        <div class="bottom-tools">
+          <button id="btn-menu" class="tool-btn" type="button" aria-label="Game menu">☰</button>
+          <div id="status-bar-text" class="status-bar-text">Tap Dice to Roll!</div>
+          <img src="./icon-192.png" class="corner-logo" alt="Balochi Ludo" />
+        </div>
+
+        <!-- Menu popover -->
+        <div id="game-menu" class="game-menu hidden">
+          <button id="btn-hint" class="menu-item" type="button"><span class="menu-icon">💡</span><span>Move Hint</span></button>
+          <button id="btn-mute" class="menu-item" type="button"><span class="menu-icon">🔊</span><span>Sound</span></button>
+          <button id="btn-pause" class="menu-item" type="button"><span class="menu-icon">⏸️</span><span>Pause</span></button>
+          <button id="btn-restart" class="menu-item danger" type="button"><span class="menu-icon">🔄</span><span>Restart</span></button>
+        </div>
+      </main>
+    </div>
+
+    <!-- Opening Splash Screen -->
+    <div id="splash-screen" class="splash-screen" role="dialog" aria-label="Welcome">
+      <div class="splash-content">
+        <img class="splash-logo" src="./icon-512.png" alt="Balochi Ludo" />
+        <h1 class="splash-title">BALOCHI LUDO</h1>
+        <div class="splash-dev-box">
+          <span class="splash-dev-label">DEVELOPED BY</span>
+          <span class="splash-dev-name">Abid Sherani</span>
+          <span class="splash-dev-loc">Tipul</span>
+        </div>
+        <div class="splash-loader-track">
+          <div class="splash-loader-bar"></div>
+        </div>
+        <div class="splash-tap-hint">Tap anywhere to continue</div>
+      </div>
+    </div>
+
+    <!-- Setup Screen (4 Corner Boxes for Optional Player Names) -->
+    <div id="setup-modal" class="modal-backdrop">
+      <div class="lk-panel setup-card">
+        <div class="lk-banner-title">BALOCHI LUDO</div>
+
+        <div class="mode-selector-row">
+          <button type="button" class="lk-mode-btn active" data-game-mode="classic">
+            <span class="mode-radio"></span>
+            <span>Classic</span>
+          </button>
+          <button type="button" class="lk-mode-btn quick-mode" data-game-mode="quick">
+            <span class="mode-radio"></span>
+            <span>QUICK</span>
+          </button>
+        </div>
+
+        <div class="player-count-bar">
+          <span class="section-label">PLAYERS</span>
+          <div class="count-pills">
+            <button type="button" class="count-pill" data-player-count="2">2P</button>
+            <button type="button" class="count-pill" data-player-count="3">3P</button>
+            <button type="button" class="count-pill active" data-player-count="4">4P</button>
+          </div>
+        </div>
+
+        <div id="setup-player-rows" class="setup-corner-grid"></div>
+
+        <button id="start-match-btn" class="lk-next-btn" type="button">
+          Next / Play
+        </button>
+        <div class="dev-credit">Developed by <strong>Abid Sherani</strong> · Tipul</div>
+      </div>
+    </div>
+
+    <!-- Pause Modal -->
+    <div id="pause-modal" class="modal-backdrop hidden">
+      <div class="lk-panel compact-card">
+        <h2>⏸️ Game Paused</h2>
+        <p>Roll 6 to open · 3rd roll excludes 6 (1–5) · Star cells are safe · Capture gives 😎 for 25s!</p>
+        <div class="modal-btn-stack">
+          <button id="btn-resume" class="lk-next-btn" type="button">▶️ Resume</button>
+          <button id="btn-pause-restart" class="secondary-cta" type="button">🔄 New Match</button>
+        </div>
+        <div class="dev-credit">Developer: <strong>Abid Sherani</strong> (Tipul)</div>
+      </div>
+    </div>
+
+    <!-- Restart Confirmation Modal -->
+    <div id="confirm-restart-modal" class="modal-backdrop hidden">
+      <div class="lk-panel compact-card">
+        <h2>🔄 Restart Match?</h2>
+        <p>Current board progress will be reset and you will return to Setup.</p>
+        <div class="modal-btn-row">
+          <button id="btn-confirm-restart-no" class="secondary-cta" type="button">Cancel</button>
+          <button id="btn-confirm-restart-yes" class="danger-cta" type="button">Restart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- End-Game Results / Podium Modal -->
+    <div id="results-modal" class="modal-backdrop hidden">
+      <div class="lk-panel results-card">
+        <div class="results-header">
+          <div class="trophy-burst">🏆</div>
+          <h2>MATCH PODIUM</h2>
+          <p>Final Rankings &amp; Championship Titles</p>
+        </div>
+
+        <div id="podium-cards" class="podium-cards"></div>
+
+        <div id="share-feedback" class="share-feedback"></div>
+
+        <div class="modal-btn-row">
+          <button id="btn-play-again" class="lk-next-btn" type="button">🎲 Play Again</button>
+          <button id="btn-share-result" class="secondary-cta" type="button">📤 Share Result</button>
+        </div>
+        <div class="dev-credit">Developed by <strong>Abid Sherani</strong> · Tipul</div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
